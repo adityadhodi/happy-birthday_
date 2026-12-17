@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday, My Dobu</title>
+<meta name="claude:search" content="A romantic birthday greeting page for a future wife. A sealed envelope opens into a love letter, then three candles on a cake can be tapped to blow out while a wish is made, ending with falling hearts. Dark plum and gold, serif lettering. Similar to a digital birthday card or e-card.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1226;--bg2:#2e1a38;--ink:#fbf3ea;--soft:#e9cfd0;--gold:#e0b46a;--rose:#e58aa0;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1226;--ink:#fbf3ea}}
+:root[data-theme="dark"]{--bg:#1d1226;--ink:#fbf3ea}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg) 70%);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+.stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;text-align:center}
+h1,h2,.script{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;margin:0}
+h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1.05;color:var(--gold)}
+h2{font-size:clamp(1.8rem,6vw,2.8rem);color:var(--gold)}
+.hidden{display:none!important}
+/* envelope */
+.env{position:relative;width:min(320px,80vw);height:210px;margin:34px auto 22px;cursor:pointer;background:#f1d9d0;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.45);transition:transform .3s}
+.env:hover{transform:translateY(-4px)}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.5%,#e3c4ba 50%) left/50% 100% no-repeat,linear-gradient(to top left,transparent 49.5%,#e3c4ba 50%) right/50% 100% no-repeat;border-radius:6px}
+.flap{position:absolute;left:0;right:0;top:0;height:60%;background:#e6c8bd;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.env.open .flap{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 8px rgba(0,0,0,.3);transition:opacity .3s}
+.env.open .seal{opacity:0}
+label{font-size:.9rem;color:var(--soft)}
+input{font:inherit;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;text-align:center;background:transparent;border:0;border-bottom:1px solid var(--gold);color:var(--ink);width:min(260px,70vw);padding:4px}
+input:focus-visible,button:focus-visible,.env:focus-visible,.flame:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+button{font:inherit;color:var(--bg);background:var(--gold);border:0;border-radius:99px;padding:12px 28px;cursor:pointer;margin-top:26px;font-weight:400}
+/* letter */
+.letter{max-width:540px;background:#fbf3ea;color:#3a2338;border-radius:6px;padding:38px 30px;box-shadow:0 20px 60px rgba(0,0,0,.5);animation:rise .9s ease both}
+.letter p{font-family:'Cormorant Garamond',serif;font-size:1.35rem;line-height:1.55;margin:0 0 14px;text-align:left}
+.letter .sig{text-align:right;font-style:italic}
+.letter h2{color:#a8456a;margin-bottom:18px}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+/* cake */
+.cake{position:relative;width:220px;margin:40px auto 10px}
+.tier{height:54px;background:#f3c9c4;border-radius:10px 10px 4px 4px;position:relative}
+.tier.b{width:100%;height:70px;background:#e58aa0;margin-top:0}
+.tier.t{width:70%;margin:0 auto}
+.tier::after{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:#fbf3ea;border-radius:10px 10px 50% 50%/10px 10px 14px 14px}
+.candles{position:absolute;left:0;right:0;top:-46px;display:flex;justify-content:center;gap:26px}
+.candle{width:8px;height:34px;background:var(--gold);border-radius:2px;position:relative}
+.flame{position:absolute;left:50%;bottom:100%;width:14px;height:22px;margin-left:-7px;border:0;padding:0;margin-top:0;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(#fff6c8,#ffb347 70%);box-shadow:0 0 18px 6px rgba(255,180,70,.55);animation:fl 1.1s ease-in-out infinite alternate;cursor:pointer;transform-origin:bottom}
+.flame.out{animation:none;opacity:0;transform:scale(.2);transition:all .4s;pointer-events:none}
+@keyframes fl{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.1,1.2) rotate(3deg)}}
+.wish{min-height:2.6em;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--soft);margin-top:24px}
+.heart{position:fixed;top:-30px;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(40deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}.letter{animation:none}.heart{display:none}}
+</style>
+</head>
+<body>
+
+<section class="stage" id="s1">
+  <h1>Something for<br>my future wife</h1>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope"><div class="flap"></div><div class="seal">♥</div></div>
+  <label for="nm">My Cute Dobu</label>
+  <input id="nm" placeholder="My Dobu" maxlength="30" autocomplete="off">
+  <button id="open">Open your letter</button>
+</section>
+
+<section class="stage hidden" id="s2">
+  <div class="letter">
+    <h2 id="hello">Happy Birthday, My Dobu</h2>
+    <p>I haven’t met every version of you yet, but I already know I’ll love each one.</p>
+    <p>Today the world celebrates the day you arrived, and somewhere in the future I’m quietly thankful that you did.</p>
+    <p>I promise to make your tea the way you like it, to hold your hand in every crowd, and to laugh at the same joke for the hundredth time.</p>
+    <p>Until the day I can say this to your face, know that you are already part of every dream I have.</p>
+    <p class="sig">Yours, always,<br>The one who is waiting for you</p>
+  </div>
+  <button id="next">Make a wish</button>
+</section>
+
+<section class="stage hidden" id="s3">
+  <h2>Make a wish</h2>
+  <p>Tap each flame to blow it out.</p>
+  <div class="cake">
+    <div class="candles" id="candles"></div>
+    <div class="tier t"></div><div class="tier b"></div>
+  </div>
+  <div class="wish" id="wish" aria-live="polite"></div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const name=()=>($('nm').value.trim()||'My Dobu');
+function go(from,to){$(from).classList.add('hidden');$(to).classList.remove('hidden');window.scrollTo(0,0)}
+function openEnv(){
+  $('env').classList.add('open');
+  setTimeout(()=>{$('hello').textContent='Happy Birthday, '+name();go('s1','s2')},900);
+}
+$('open').onclick=openEnv;
+$('env').onclick=openEnv;
+$('env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}};
+$('next').onclick=()=>go('s2','s3');
+
+const c=$('candles');
+for(let i=0;i<3;i++){
+  const d=document.createElement('div');d.className='candle';
+  d.innerHTML='<button class="flame" aria-label="Blow out candle '+(i+1)+'"></button>';
+  c.appendChild(d);
+}
+function hearts(n){
+  const g=['♥','♡','✦','❤'];
+  for(let i=0;i<n;i++){
+    const h=document.createElement('div');h.className='heart';
+    h.textContent=g[i%g.length];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(14+Math.random()*26)+'px';
+    h.style.color=i%2?'#e58aa0':'#e0b46a';
+    h.style.animationDuration=(3+Math.random()*3)+'s';
+    h.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+  }
+}
+document.querySelectorAll('.flame').forEach(f=>{
+  f.onclick=()=>{
+    f.classList.add('out');
+    const left=document.querySelectorAll('.flame:not(.out)').length;
+    if(!left){
+      $('wish').textContent='May every wish you make come true, '+name()+'. I’ll be there for all of them. I love you so much.';
+      hearts(40);
+    } else {
+      $('wish').textContent=left+' more…';
+    }
+  };
+});
+</script>
+</body>
+</html>
